@@ -9,6 +9,8 @@ export const profile = {
   brand: "Howelldevs",
   role: "Full-stack web developer",
   location: "Nigeria · Remote worldwide",
+  companyName: "Bitvoratech",
+  companyLegalName: "Bitvora Technologies Limited",
   email: "infobitvoratech@gmail.com",
   avatar: asset("avatar.jpg"),
   socials: {
@@ -36,26 +38,109 @@ export type Project = {
   stack: string[];
   image?: string;
   live?: string;
+  /** Label for the primary link (defaults to "Live site") */
+  liveLabel?: string;
+  /** Extra links shown beside the primary one, e.g. a marketing site */
+  links?: { label: string; href: string }[];
   code?: string;
   /** Background tint used behind the screenshot frame */
   tint: string;
 };
 
 // Only shipped, publicly reachable work is listed here.
+// REPLACE-ME values below must be swapped for real URLs before you deploy.
 export const projects: Project[] = [
   {
-    slug: "switch-icons",
-    title: "Switch Icons",
-    kind: "Open-source library · Docs site",
+    slug: "bitvora-stores",
+    title: "Bitvora Stores",
+    kind: "SaaS product · Live",
     year: "2026",
     summary:
-      "A tree-shakeable React icon library covering the icons mainstream sets ignore — fintech and West-African payment rails (Naira, USSD, POS, bank transfer), logistics, AI and security.",
-    highlights: ["Published on npm", "Live playground", "Used in production by MSHD Portal"],
-    stack: ["React", "TypeScript", "SVG", "Vite", "Tailwind"],
-    image: asset("projects/switchicons.webp"),
-    live: "https://switch-icons-site.vercel.app",
-    code: "https://github.com/ihemehowell/switchicons",
-    tint: "#e7e9ee",
+      "A storefront builder made for how Nigerians sell: Naira pricing, WhatsApp ordering with pre-filled carts, bank transfer or pay on delivery, and delivery fees merchants set for their own areas. Every store carries its own brand colours.",
+    highlights: [
+      "WhatsApp-native ordering",
+      "Multi-tenant stores with their own branding and verified-seller badge",
+      "Merchant dashboard for products, orders and payment proofs",
+    ],
+    stack: ["Next.js 16", "React 19", "Supabase", "Cloudinary", "Zustand", "pnpm monorepo"],
+    image: asset("projects/bitvora-stores.webp"),
+    live: "https://stores.bitvoratech.com",
+    liveLabel: "Main site",
+    links: [
+      { label: "Demo: Aura Gadgets", href: "https://shop.bitvoratech.com/auragadgets" },
+      { label: "Demo: Veloura", href: "https://shop.bitvoratech.com/veloura" },
+      { label: "Demo: Blackburn", href: "https://shop.bitvoratech.com/blackburn" },
+    ],
+    code: "https://github.com/ihemehowell/bitvora-storefront-1",
+    tint: "#c9d2ff",
+  },
+  {
+    slug: "bitvora-tech",
+    title: "Bitvoratech",
+    kind: "Agency website",
+    year: "2026",
+    summary:
+      "The site for my web development studio, built to help Nigerian and West African businesses turn ideas into fast, maintainable software, with real case studies.",
+    highlights: [],
+    stack: ["Next.js", "TypeScript", "Tailwind"],
+    image: asset("projects/bitvora-tech.webp"),
+    live: "https://www.bitvoratech.com",
+    liveLabel: "Main site",
+    tint: "#cfd8ff",
+  },
+  {
+    slug: "encounter-ground",
+    title: "Encounter Ground",
+    kind: "Client product · Ministry platform",
+    year: "2026",
+    summary:
+      "The home of a prophetic ministry, built for its members and visitors: accounts, conference registration, school enrolment, a media hub that surfaces new YouTube teachings, plus a books library and blog.",
+    highlights: ["Conference registration", "School enrolment", "Media hub with live and recorded teachings"],
+    stack: ["Next.js", "Accounts", "Event registration", "Enrolment"],
+    image: asset("projects/encounter-ground.webp"),
+    live: "https://www.encounterground.org",
+    tint: "#d8c28a",
+  },
+  {
+    slug: "smeos",
+    title: "SMEOS",
+    kind: "Multi-tenant SaaS",
+    year: "2026",
+    summary:
+      "An operating system for small businesses: org-scoped APIs, JWT auth and a typed data layer behind a Next.js frontend, in a monorepo.",
+    highlights: [],
+    stack: ["Next.js", "Express", "Prisma 7", "PostgreSQL", "Supabase", "JWT"],
+    image: asset("projects/smeos.webp"),
+    live: "https://REPLACE-ME-smeos.example",
+    tint: "#d6e8d4",
+  },
+  {
+    slug: "greenwork",
+    title: "GreenWork",
+    kind: "Jobs marketplace · AI",
+    year: "2026",
+    summary:
+      "A green jobs marketplace for Nigeria and West Africa, with AI-assisted resume review powered by the Anthropic API.",
+    highlights: [],
+    stack: ["Next.js 14", "Supabase", "TanStack Query", "Anthropic API"],
+    image: asset("projects/greenwork.webp"),
+    live: "https://REPLACE-ME-greenwork.example",
+    tint: "#bfe3cf",
+  },
+  {
+    slug: "meetric",
+    title: "Meetric",
+    kind: "AI product",
+    year: "2026",
+    summary:
+      "An AI meeting-intelligence app: paste a transcript or upload a voice note and get a summary, action items with owners and deadlines, decisions and a live task board, with human approval before anything is executed.",
+    highlights: ["Transcripts and voice notes", "Human-in-the-loop approval", "Live task board"],
+    stack: ["Next.js", "Qwen AI", "AI agents"],
+    image: asset("projects/meetric.webp"),
+    live: "https://meetric.vercel.app",
+    liveLabel: "Live demo",
+    code: "https://github.com/howelldevs/Meetric",
+    tint: "#d9d2ff",
   },
   {
     slug: "mshd-portal",
@@ -63,55 +148,13 @@ export const projects: Project[] = [
     kind: "Client product · Education",
     year: "2026",
     summary:
-      "A calm, focused student portal for the MIV School of Healing & Deliverance — sessions, course materials, assignments, notifications and personal progress reports for each cohort.",
-    highlights: ["Student dashboard", "Session scheduling", "Progress reporting"],
+      "A calm student portal for the MIV School of Healing & Deliverance: sessions, course materials, assignments and progress reports for each cohort.",
+    highlights: [],
     stack: ["Next.js 16", "React 19", "TypeScript", "Switch Icons"],
     image: asset("projects/ministry.webp"),
     live: "https://ministry-tau.vercel.app",
     code: "https://github.com/ihemehowell/ministry",
     tint: "#c9a88a",
-  },
-  {
-    slug: "big-brother-ai",
-    title: "Big Brother AI",
-    kind: "Interactive 3D experience",
-    year: "2026",
-    summary:
-      "A reality-show simulation where AI housemates live in a real-time 3D house. Viewers watch a live relationship graph evolve, browse the episode guide and vote in weekly evictions.",
-    highlights: ["Real-time 3D scene", "D3 relationship graph", "Live voting"],
-    stack: ["Next.js", "Three.js", "React Three Fiber", "D3", "pnpm monorepo"],
-    image: asset("projects/big-brother.webp"),
-    live: "https://big-brother-ai-web.vercel.app",
-    code: "https://github.com/ihemehowell/big-brother-ai",
-    tint: "#9ec3dd",
-  },
-  {
-    slug: "jochenna",
-    title: "Jochenna Thrift",
-    kind: "E-commerce storefront",
-    year: "2026",
-    summary:
-      "A children's thrift marketplace that helps parents find clothes, toys and baby items by age, condition and category — with wishlist, cart and a two-step checkout.",
-    highlights: ["Filter by age & condition", "Two-step checkout", "Unit-tested with Vitest"],
-    stack: ["Next.js 16", "TypeScript", "Tailwind 4", "Zustand", "Framer Motion"],
-    image: asset("projects/jochenna.webp"),
-    live: "https://jochenna.vercel.app",
-    code: "https://github.com/ihemehowell/jochenna",
-    tint: "#f3e9c6",
-  },
-  {
-    slug: "trinity-house",
-    title: "Trinity House",
-    kind: "Multi-page website",
-    year: "2026",
-    summary:
-      "A cinematic multi-page site for a non-denominational worship centre — ministries, events, media, gallery, online giving and a live-stream entry point.",
-    highlights: ["9 pages", "Online giving flow", "Watch-live CTA"],
-    stack: ["React", "Vite", "Radix UI", "Tailwind", "Motion"],
-    image: asset("projects/trinity.webp"),
-    live: "https://trinity-red.vercel.app",
-    code: "https://github.com/ihemehowell/trinity",
-    tint: "#1b2741",
   },
 ];
 

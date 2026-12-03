@@ -4,8 +4,24 @@ import { projects, type Project } from "../data";
 import { GithubIcon } from "./BrandIcons";
 import { Reveal, SectionLabel } from "./Reveal";
 
-const order = ["mshd-portal", "big-brother-ai", "jochenna", "switch-icons", "trinity-house"];
-const spans = ["lg:col-span-12", "lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
+const order = [
+  "bitvora-stores",
+  "bitvora-tech",
+  "encounter-ground",
+  "meetric",
+  "smeos",
+  "greenwork",
+  "mshd-portal",
+];
+const spans = [
+  "lg:col-span-12",
+  "lg:col-span-6",
+  "lg:col-span-6",
+  "lg:col-span-6",
+  "lg:col-span-6",
+  "lg:col-span-6",
+  "lg:col-span-6",
+];
 
 export function trackSpotlight(e: MouseEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect();
@@ -97,7 +113,7 @@ function ProjectCard({ project: p, featured }: { project: Project; featured: boo
 
         <p className="mt-3 leading-relaxed text-muted">{p.summary}</p>
 
-        {featured && (
+        {featured && p.highlights.length > 0 && (
           <ul className="mt-5 space-y-2">
             {p.highlights.map((h) => (
               <li key={h} className="flex items-center gap-2.5 text-sm">
@@ -116,10 +132,21 @@ function ProjectCard({ project: p, featured }: { project: Project; featured: boo
           ))}
         </ul>
 
-        <div className="mt-auto flex gap-5 pt-6 text-sm font-medium">
+        <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm font-medium">
           <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-accent">
-            Live site <ArrowUpRight size={15} />
+            {p.liveLabel ?? "Live site"} <ArrowUpRight size={15} />
           </a>
+          {p.links?.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 hover:text-accent"
+            >
+              {l.label} <ArrowUpRight size={15} />
+            </a>
+          ))}
           {p.code && (
             <a
               href={p.code}

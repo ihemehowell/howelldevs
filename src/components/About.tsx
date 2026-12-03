@@ -71,7 +71,7 @@ export function About() {
                   rel="noreferrer"
                   className="text-fg underline decoration-accent decoration-2 underline-offset-4"
                 >
-                  BitvoraTech
+                  {profile.companyName}
                 </a>
                 , where I help businesses turn ideas into fast, maintainable software. Along the way I publish the tools
                 I wish existed — like an icon set that finally includes the Naira sign, USSD and bank transfers.

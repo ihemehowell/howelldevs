@@ -73,8 +73,12 @@ export function Contact() {
 
       <footer className="mx-auto mt-6 flex max-w-6xl flex-col items-center justify-between gap-4 px-2 py-6 text-sm text-muted sm:flex-row">
         <Logo />
-        <p>
-          © {new Date().getFullYear()} {profile.brand}. Designed & built by {profile.short}.
+        <p className="text-center">
+          © {new Date().getFullYear()} {profile.brand}. Designed & built by {profile.short}, founder of{" "}
+          <a href={profile.socials.company} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-fg">
+            {profile.companyName}
+          </a>{" "}
+          ({profile.companyLegalName}).
         </p>
         <a href="#top" className="inline-flex items-center gap-1.5 hover:text-fg">
           Back to top <ArrowUp size={15} />
